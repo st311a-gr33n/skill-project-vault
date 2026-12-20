@@ -10,11 +10,12 @@ related_to:
 
 # Phases
 
-Implementation phase log. Add a row per planned/delivered phase.
+Each phase is an individual `Phase` note in `phases/`; this page is a navigation
+summary. Completing a phase does not complete the project.
 
-| Phase | Description | Status |
-|---|---|---|
-| 0 | Vault initialized | Done |
+| ID | Phase note | Status | Weight |
+|---|---|---|---|
+| PH-001 | `phases/PH-001 - Foundation.md` | active | 100 |
 
 ## Related
 

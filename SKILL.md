@@ -22,12 +22,16 @@ two merge-safe additions at the project root (`README.md` and an Obsidian-worksp
 └── <project-name>-vault/
     ├── AGENTS.md                      # vault conventions + agent memory workflow
     ├── Home.md                        # Project dashboard (canonical home note)
+    ├── PROJECT.md                     # machine-readable project metadata
     ├── .gitignore                     # ignores .obsidian/workspace*, .trash/, caches
     ├── .obsidian/                     # app.json, appearance.json, core-plugins.json, graph.json
     ├── architecture/overview.md
     ├── components/  decisions/  files/  references/  attachments/   # empty (gitkeep)
     ├── gaps/gap-registry.md
     ├── progress/{current-state,phases,changelog,worklog,sessions}.md
+    ├── phases/                        # one Phase note per phase
+    ├── milestones/                    # one Milestone note per milestone
+    ├── daily-notes/                   # dated notes; tasks under ## Tasks
     ├── types/                         # one template note per entity type
     ├── views/                         # 13 saved-view YAMLs
     └── Gap Kanban.base                # Obsidian Bases kanban: gaps grouped by status
@@ -109,6 +113,14 @@ two merge-safe additions at the project root (`README.md` and an Obsidian-worksp
 - The vault's own `.gitignore` ignores `.obsidian/workspace*` and related UI state.
 
 ## Notes
+
+Project planning follows `skill-workspace-update.md` WORKSPACE Obsidian
+Standard v0.1. New vaults include canonical `PROJECT.md`, individual `Phase`
+and `Milestone` notes, and daily-note tasks under `## Tasks`. Use the shared
+statuses and relationships verbatim. Milestones drive weighted phase progress
+and weighted phases drive project progress; tasks never complete milestones
+automatically. Missing or invalid weights leave progress undefined. Existing
+Gap conventions and IDs remain unchanged.
 
 - This scaffold is canonicalized from the author's existing vaults
   (`Sombra-vault`, `flipper-badger_vault`); the older vaults are left untouched.

@@ -36,6 +36,7 @@ This vault is the project's persistent memory for humans and AI agents. Start wi
 | Decisions | `decisions/` | ADR-0001 … |
 | Source files | `files/` | per-file indexes |
 | Progress | [[current-state|Current State]], [[phases|Phases]], [[changelog|Changelog]], [[worklog|Worklog]], [[sessions|Sessions]] | `progress/` |
+| Planning | `phases/`, `milestones/`, `daily-notes/` | Phase, milestone, and task records |
 | References | `references/` | papers, tools, links |
 | Gaps | [[gap-registry|Gap Registry]], [[Gap Kanban.base|Gap Kanban]] | [high](gaps-high) · [medium](gaps-medium) · [low](gaps-low) · [feature](gaps-feature) |
 
@@ -44,6 +45,7 @@ This vault is the project's persistent memory for humans and AI agents. Start wi
 - [[overview|Architecture Overview]]
 - [[current-state|Current State]]
 - [[phases|Phases]]
+- `PROJECT.md` (canonical project metadata)
 - [[gap-registry|Gap Registry]]
 - [[Gap Kanban.base|Gap Kanban]]
 

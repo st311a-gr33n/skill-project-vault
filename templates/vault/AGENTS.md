@@ -46,6 +46,9 @@ types, views, and a prioritized gap register.
 | Type | Folder | Purpose |
 |---|---|---|
 | `Project` | root | Project-level metadata and index notes |
+| `Phase` | `phases/` | Stage with objectives, dependencies, deliverables, and completion criteria |
+| `Milestone` | `milestones/` | Measurable achievement used for progress calculation |
+| `Daily Note` | `daily-notes/` | Dated work log and task records |
 | `Architecture` | `architecture/` | System-level design and data flow |
 | `Component` | `components/` | One module or package |
 | `Decision` | `decisions/` | ADR-style immutable decision record |
@@ -71,6 +74,30 @@ Use quoted wikilinks for scalar frontmatter values and YAML lists for
 multi-value relationships.
 
 ## Identifier scheme
+
+- Phases: `PH-001`, `PH-002`, …; milestones: `MS-001`, `MS-002`, …
+  (stable, never reused; unique within the project). Tasks use stable
+  project-scoped block IDs such as `^task-{{PROJECT_NAME}}-001`.
+- `PROJECT.md` is canonical machine-readable metadata (`schema_version: "0.1"`);
+  `Home.md` remains the human dashboard.
+
+## Project planning schema
+
+Use `phases/` and `milestones/` for individual notes. Phase status is
+`planned`, `active`, `on_hold`, `completed`, or `cancelled`; milestone status
+is `planned`, `in_progress`, `blocked`, `completed`, or `cancelled`.
+Milestones have a project ID, phase ID, numeric non-negative weight, and
+`required` flag. Required active milestone weights in a phase total 100.
+Phase weights represent contribution to project progress. Progress is based
+on completed required milestones, then weighted phase progress; tasks never
+complete milestones automatically. If weights are missing or invalid, progress
+is undefined. Cancelled milestones leave the denominator.
+
+Daily task records live under `daily-notes/YYYY-MM-DD.md`, only inside `## Tasks`.
+Use `- [ ]` for pending and `- [x]` for complete, with a stable block ID and
+optional metadata (`scheduled_date`, `due_date`, `priority`, `phase_id`,
+`milestone_id`, `gap_id`, `assignee`). Scheduled and due dates differ; a past
+scheduled date never implies completion. Preserve Markdown when updating tasks.
 
 - Decisions: `ADR-0001`, `ADR-0002`, … (`id` property, immutable)
 - Gaps: `GAP-001`, `GAP-002`, … (`id` property, never reused)
