@@ -95,9 +95,13 @@ is undefined. Cancelled milestones leave the denominator.
 
 Daily task records live under `daily-notes/YYYY-MM-DD.md`, only inside `## Tasks`.
 Use `- [ ]` for pending and `- [x]` for complete, with a stable block ID and
-optional metadata (`scheduled_date`, `due_date`, `priority`, `phase_id`,
-`milestone_id`, `gap_id`, `assignee`). Scheduled and due dates differ; a past
-scheduled date never implies completion. Preserve Markdown when updating tasks.
+optional metadata (`scheduled_date`, `due_date`, `completed_date`, `priority`,
+`phase_id`, `milestone_id`, `gap_id`, `assignee`). Checking a box records
+`completed_date:: YYYY-MM-DD` in the same block — //DASH statistics and the
+activity heatmap count completed tasks on that date, and the parser falls back
+to the daily note's `date` when it is missing. Scheduled and due dates differ;
+a past scheduled date never implies completion. Preserve Markdown when updating
+tasks.
 
 - Decisions: `ADR-0001`, `ADR-0002`, … (`id` property, immutable)
 - Gaps: `GAP-001`, `GAP-002`, … (`id` property, never reused)

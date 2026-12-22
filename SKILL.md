@@ -111,6 +111,11 @@ two merge-safe additions at the project root (`README.md` and an Obsidian-worksp
 - `Gap Kanban.base` is an Obsidian Bases kanban that filters `type == "Gap"`,
   groups by `status`, and displays `type`, `priority`, and `tags`.
 - The vault's own `.gitignore` ignores `.obsidian/workspace*` and related UI state.
+- Checking a daily-note task box (`- [ ]` → `- [x]`) always records
+  `completed_date:: YYYY-MM-DD` in the same task block — //DASH statistics and
+  the activity heatmap count completed project tasks by that date (the parser
+  falls back to the daily note's `date` only when it is missing). Never mark a
+  task complete without it.
 
 ## Notes
 
